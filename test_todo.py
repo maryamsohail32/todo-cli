@@ -62,6 +62,23 @@ def test_delete_task_invalid_id(capsys):
     assert "not found" in output
 
 
+
+def test_load_tasks_missing_file_returns_empty():
+    assert not os.path.exists(TASKS_FILE)
+    assert load_tasks() == []
+
+
+def test_save_and_load_tasks_roundtrip():
+    tasks = [
+        {"id": 1, "title": "Write tests", "completed": True},
+        {"id": 2, "title": "Ship release", "completed": False},
+    ]
+    save_tasks(tasks)
+    assert load_tasks() == tasks
+    with open(TASKS_FILE) as file:
+        assert json.load(file) == tasks
+
+
 def test_multiple_tasks():
     add_task("Task A")
     add_task("Task B")
