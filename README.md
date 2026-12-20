@@ -68,7 +68,7 @@ python Todo.py
 ```
 todo-cli/
 ├── Todo.py            # All core logic + CLI menu
-├── test_todo.py       # Pytest test suite (8 tests)
+├── test_todo.py       # Pytest test suite (10 tests)
 ├── requirements.txt   # pytest dependency
 ├── .gitignore         # Excludes tasks.json, cache, venv
 └── README.md
@@ -107,7 +107,7 @@ delete_task(2)
 pytest test_todo.py -v
 ```
 
-**All 8 tests pass:**
+**All 10 tests pass:**
 
 ```
 test_todo.py::test_add_task                    PASSED
@@ -119,7 +119,9 @@ test_todo.py::test_delete_task                 PASSED
 test_todo.py::test_delete_task_invalid_id      PASSED
 test_todo.py::test_multiple_tasks              PASSED
 
-8 passed in 0.12s
+test_todo.py::test_load_tasks_missing_file_returns_empty PASSED
+test_todo.py::test_save_and_load_tasks_roundtrip PASSED
+10 passed
 ```
 
 Each test runs in complete isolation — `tasks.json` is wiped before and after every test via a pytest `autouse` fixture.
