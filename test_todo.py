@@ -85,3 +85,15 @@ def test_multiple_tasks():
     add_task("Task C")
     tasks = load_tasks()
     assert len(tasks) == 3
+
+
+
+def test_add_task_id_unique_after_delete():
+    add_task("Task A")
+    add_task("Task B")
+    delete_task(1)
+    add_task("Task C")
+    tasks = load_tasks()
+    ids = [task["id"] for task in tasks]
+    assert ids == [2, 3]
+    assert len(ids) == len(set(ids))
