@@ -107,7 +107,7 @@ delete_task(2)
 pytest test_todo.py -v
 ```
 
-**All 10 tests pass:**
+**All 11 tests pass:**
 
 ```
 test_todo.py::test_add_task                    PASSED
@@ -121,7 +121,7 @@ test_todo.py::test_multiple_tasks              PASSED
 
 test_todo.py::test_load_tasks_missing_file_returns_empty PASSED
 test_todo.py::test_save_and_load_tasks_roundtrip PASSED
-10 passed
+11 passed
 ```
 
 Each test runs in complete isolation — `tasks.json` is wiped before and after every test via a pytest `autouse` fixture.
@@ -141,7 +141,7 @@ Each test runs in complete isolation — `tasks.json` is wiped before and after 
 
 ## 🛠️ Potential Improvements
 
-- [ ] Recalculate IDs after deletion to avoid gaps
+- [x] Keep task IDs unique after deletion (new IDs continue from the highest existing ID)
 - [ ] Add due dates and priority levels
 - [ ] Filter/search tasks by keyword
 - [ ] Colorized output using `rich` or `colorama`
