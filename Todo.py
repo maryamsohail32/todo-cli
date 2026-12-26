@@ -72,3 +72,43 @@ def delete_task(task_id):
         return
     save_tasks(new_tasks)
     print(f"Task {task_id} deleted.")
+
+
+def _read_task_id(prompt):
+    try:
+        return int(input(prompt).strip())
+    except ValueError:
+        print("Please enter a numeric task id.")
+        return None
+
+
+def main():
+    """Interactive menu documented in the README (python Todo.py)."""
+    while True:
+        print("\n1. Add task")
+        print("2. View tasks")
+        print("3. Mark task complete")
+        print("4. Delete task")
+        print("5. Exit")
+        choice = input("Choose an option (1-5): ").strip()
+        if choice == "1":
+            add_task(input("Task title: "))
+        elif choice == "2":
+            view_tasks()
+        elif choice == "3":
+            task_id = _read_task_id("Task id to complete: ")
+            if task_id is not None:
+                mark_complete(task_id)
+        elif choice == "4":
+            task_id = _read_task_id("Task id to delete: ")
+            if task_id is not None:
+                delete_task(task_id)
+        elif choice == "5":
+            print("Goodbye.")
+            break
+        else:
+            print("Invalid choice; enter a number from 1 to 5.")
+
+
+if __name__ == "__main__":
+    main()
