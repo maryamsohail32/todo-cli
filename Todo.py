@@ -1,14 +1,23 @@
 import json
 import os
 
+
 TASKS_FILE = "tasks.json"
 
 
 def load_tasks():
     if not os.path.exists(TASKS_FILE):
         return []
-    with open(TASKS_FILE, "r") as f:
-        return json.load(f)
+    try:
+        with open(TASKS_FILE, "r") as f:
+            data = json.load(f)
+    except (json.JSONDecodeError, OSError):
+        # A corrupt or unreadable file should not crash every command;
+        # treat it as empty so the user can start again.
+        return []
+    if not isinstance(data, list):
+        return []
+    return [t for t in data if isinstance(t, dict) and "id" in t and "title" in t]
 
 
 def save_tasks(tasks):
@@ -17,6 +26,10 @@ def save_tasks(tasks):
 
 
 def add_task(title):
+    title = title.strip()
+    if not title:
+        print("Task title cannot be empty.")
+        return
     tasks = load_tasks()
     task = {
         "id": max((t["id"] for t in tasks), default=0) + 1,
@@ -35,7 +48,7 @@ def view_tasks():
         return
     print("\n--- Your Tasks ---")
     for task in tasks:
-        status = "[x]" if task["completed"] else "[ ]"
+        status = "[x]" if task.get("completed") else "[ ]"
         print(f"{task['id']}. {status} {task['title']}")
     print()
 
@@ -59,44 +72,3 @@ def delete_task(task_id):
         return
     save_tasks(new_tasks)
     print(f"Task {task_id} deleted.")
-
-
-def main():
-    print("=== To-Do List CLI ===")
-    while True:
-        print("\n1. Add task")
-        print("2. View tasks")
-        print("3. Mark task as complete")
-        print("4. Delete task")
-        print("5. Exit")
-        choice = input("\nEnter choice: ").strip()
-
-        if choice == "1":
-            title = input("Enter task title: ").strip()
-            if title:
-                add_task(title)
-        elif choice == "2":
-            view_tasks()
-        elif choice == "3":
-            view_tasks()
-            try:
-                task_id = int(input("Enter task ID to mark complete: "))
-                mark_complete(task_id)
-            except ValueError:
-                print("Please enter a valid number.")
-        elif choice == "4":
-            view_tasks()
-            try:
-                task_id = int(input("Enter task ID to delete: "))
-                delete_task(task_id)
-            except ValueError:
-                print("Please enter a valid number.")
-        elif choice == "5":
-            print("Goodbye!")
-            break
-        else:
-            print("Invalid choice. Try again.")
-
-
-if __name__ == "__main__":
-    main()
