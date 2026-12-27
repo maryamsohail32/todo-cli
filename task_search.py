@@ -1,8 +1,13 @@
 """Search and filtering helpers for todo-cli tasks.
 
 Tasks are plain dictionaries, matching the JSON storage format used by
-todo.py (for example: {"title": "Buy milk", "done": False}).
+todo.py (for example: {"title": "Buy milk", "completed": False}).
+The older "done" key is also accepted so existing task files keep working.
 """
+
+
+def _is_completed(task):
+    return bool(task.get("completed", task.get("done", False)))
 
 
 def search_tasks(tasks, query):
@@ -22,9 +27,9 @@ def search_tasks(tasks, query):
 
 def filter_by_status(tasks, done):
     """Return only completed (done=True) or pending (done=False) tasks."""
-    return [task for task in tasks if bool(task.get("done")) is done]
+    return [task for task in tasks if _is_completed(task) is done]
 
 
 def pending_first(tasks):
     """Return tasks with pending items first, preserving original order."""
-    return sorted(tasks, key=lambda task: bool(task.get("done")))
+    return sorted(tasks, key=_is_completed)
