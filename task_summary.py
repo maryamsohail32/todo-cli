@@ -3,26 +3,18 @@
 PRIORITIES = ("low", "medium", "high")
 
 
-def summarize_tasks(tasks):
-    """Return counts by status and priority for task dictionaries.
+def _priority(task):
+    priority = str(task.get("priority", "medium")).lower()
+    return priority if priority in PRIORITIES else "medium"
 
-    Unknown or missing priorities are counted as medium, matching the
-    default used when a task is added without a priority flag.
-    """
-    by_priority = {priority: 0 for priority in PRIORITIES}
-    done = 0
-    for task in tasks:
-        if task.get("done"):
-            done += 1
-        priority = str(task.get("priority", "medium")).lower()
-        if priority not in by_priority:
-            priority = "medium"
-        by_priority[priority] += 1
+
+def summarize_tasks(tasks):
+    done = sum(1 for task in tasks if task.get("done"))
     total = len(tasks)
     return {
         "total": total,
         "done": done,
         "pending": total - done,
         "completion_rate": round(done / total, 4) if total else 0.0,
-        "by_priority": by_priority,
+        "by_priority": {p: sum(1 for t in tasks if _priority(t) == p) for p in PRIORITIES},
     }
