@@ -20,3 +20,14 @@ def test_csv_quotes_titles_containing_commas():
 def test_empty_export_still_has_headers():
     assert to_markdown([]) == "# Tasks\n\n"
     assert to_csv([]).strip() == "title,completed"
+
+
+def test_export_defaults_for_missing_fields_and_ignores_extras():
+    tasks = [
+        {"title": 'Say "hi"', "priority": "high"},
+        {"completed": True},
+    ]
+    assert to_markdown(tasks) == '# Tasks\n\n- [ ] Say "hi"\n- [x] \n'
+    output = to_csv(tasks)
+    assert '"Say ""hi""",false' in output
+    assert ",true" in output
