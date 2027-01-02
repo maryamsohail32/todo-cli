@@ -4,7 +4,7 @@ PRIORITIES = ("low", "medium", "high")
 
 
 def _priority(task):
-    priority = str(task.get("priority", "medium")).lower()
+    priority = str(task.get("priority", "medium")).strip().lower()
     return priority if priority in PRIORITIES else "medium"
 
 
